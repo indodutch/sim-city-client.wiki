@@ -215,37 +215,40 @@ After the simulations have finished, analyse the output in python:
 
 ```python
 def add_responsetime(wards):
-		"""
-		Add response times to a dict with geojson wards.
+    """
+    Add response times to a dict with geojson wards.
+
+    In the ward properties, a first_responder and second_responder
+    property are added, with response time in seconds. This data is
+    retrieved from the ensemble, which is assumed to start a single
+    fire in each ward.
+    """
+    db = simcity.get_task_database()
 		
-		In the ward properties, a first_responder and second_responder property are added, with response time in seconds. This data is retrieved from the ensemble, which is assumed to start a single fire in each ward.
-		"""
-		db = simcity.get_task_database()
+    design_doc = simcity.ensemble_view(
+        db, simulation, version,
+        '/couchdb/' + simcity.get_config().section('task-db')['database'], ensemble)
 		
-		design_doc = simcity.ensemble_view(
-		    db, simulation, version,
-		    '/couchdb/' + simcity.get_config().section('task-db')['database'], ensemble)
+    tasks = db.get_from_view('all_docs', design_doc=design_doc)
 		
-		tasks = db.get_from_view('all_docs', design_doc=design_doc)
-		
-		for task in tasks:
-		    if task.done == 0:
-		         print("skipping ward {0}, its simulation is not done".format(task.input['fires'][0]['id']))
-			  elif task.done == -1:
-		         print("skipping ward {0}, its simulation has errors: {1}".format(task.input['fires'][0]['id'], task.error))
-		    else:
-				    try:
-				        # Get the fire engine paths data from the database
-				        firepaths_str = simcity.download_attachment(task, task.id, 'GeoFirePaths.json')
-				        # Parse it
-				        with open(os.path.join(task.id, 'GeoFirePaths.json')) as f:
-				            firepaths = geojson.load(f)
-				        collection = geojson.FeatureCollection.to_instance(firepaths)
-				        # Collect response times and put it in the relevant wards.
-				        responsetime = sorted([path.properties['responsetime'] for path in collection.features])
-				        ward = wards[task['input']['fires'][0]['id']]
-				        ward['properties']['first_responder'] = responsetime[0]
-				        ward['properties']['second_responder'] = responsetime[1]
-				    except (KeyError, IndexError) as ex:
-				        print(ex)
+    for task in tasks:
+        if task.done == 0:
+            print("skipping ward {0}, its simulation is not done".format(task.input['fires'][0]['id']))
+        elif task.done == -1:
+            print("skipping ward {0}, its simulation has errors: {1}".format(task.input['fires'][0]['id'], task.error))
+        else:
+            try:
+                # Get the fire engine paths data from the database
+                firepaths_str = simcity.download_attachment(task, task.id, 'GeoFirePaths.json')
+                # Parse it
+                with open(os.path.join(task.id, 'GeoFirePaths.json')) as f:
+                    firepaths = geojson.load(f)
+                collection = geojson.FeatureCollection.to_instance(firepaths)
+                # Collect response times and put it in the relevant wards.
+                responsetime = sorted([path.properties['responsetime'] for path in collection.features])
+                ward = wards[task['input']['fires'][0]['id']]
+                ward['properties']['first_responder'] = responsetime[0]
+                ward['properties']['second_responder'] = responsetime[1]
+            except (KeyError, IndexError) as ex:
+                print(ex)
 ```
