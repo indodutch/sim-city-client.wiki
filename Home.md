@@ -233,9 +233,11 @@ def add_responsetime(wards):
 		
     for task in tasks:
         if task.done == 0:
-            print("skipping ward {0}, its simulation is not done".format(task.input['fires'][0]['id']))
+            print("skipping ward {0}, its simulation is not done"
+                  .format(task.input['fires'][0]['id']))
         elif task.done == -1:
-            print("skipping ward {0}, its simulation has errors: {1}".format(task.input['fires'][0]['id'], task.error))
+            print("skipping ward {0}, its simulation has errors: {1}"
+                  .format(task.input['fires'][0]['id'], task.error))
         else:
             try:
                 # Get the fire engine paths data from the database
