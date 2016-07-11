@@ -1,6 +1,6 @@
 # Installing the SIM-CITY framework
 
-The command-line tools to the SIM-CITY framework consists of SIM-CITY client. The JSON-REST interface is called SIM-CITY webservice. If you have any questions, contact Joris.
+The command-line tools to the SIM-CITY framework consists of SIM-CITY client. The JSON-REST interface is called SIM-CITY webservice. If you have any questions, please submit an issue.
 
 ## HTTP server
 
