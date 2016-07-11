@@ -156,11 +156,13 @@ To access these functionalities from a web service, install sim-city-webservice:
 
 To the `~/.simcity_client` file, add a few new lines:
 
-    [Simulations]
-    # the maximum number of concurrent jobs that the service has
-    max_jobs = 4
-    # default host to submit to
-    default_host = lisa
+```INI
+[Simulations]
+# the maximum number of concurrent jobs that the service has
+max_jobs = 4
+# default host to submit to
+default_host = lisa
+```
 
 And then serve the service with
 
