@@ -46,9 +46,11 @@ The [SIM-CITY client](https://github.com/indodutch/sim-city-client) manages star
 
 It needs to be installed at two locations: your laptop and any cluster you want to run on. For example, assume you're using the <lisa.surfsara.nl> cluster. First, add lisa to your ssh path, by adding the following lines to `~/.ssh/config`:
 
-    Host lisa
-    HostName lisa.surfsara.nl
-    User myuser
+```
+Host lisa
+HostName lisa.surfsara.nl
+User myuser
+```
 
 and copy your public SSH key to Lisa:
 
@@ -60,30 +62,32 @@ and copy your public SSH key to Lisa:
 
 On your laptop and on Lisa, make the following `~/.simcity_client` file:
 
-    [task-db]
-    # CouchDB URL
-    url = https://myhost/couchdb/
-    # CouchDB username
-    username = myuser
-    # CouchDB password
-    password = mypassword
-    # CouchDB database
-    database = simcity
+```INI
+[task-db]
+# CouchDB URL
+url = https://myhost/couchdb/
+# CouchDB username
+username = myuser
+# CouchDB password
+password = mypassword
+# CouchDB database
+database = simcity
     
-    [Execution]
-    # Base execution directory for local working files
-    tmp_dir = $TMPDIR
-    # Base directory for output files that need to be stored
-    output_dir = $HOME/input
-    # Base directory for input files
-    input_dir = $HOME/output
-    
-    [lisa-host]
-    # where the run script is located
-    path = sim-city-client/scripts
-    script = lisaRun.sh
-    host = torque://lisa
-    method = xenon
+[Execution]
+# Base execution directory for local working files
+tmp_dir = $TMPDIR
+# Base directory for output files that need to be stored
+output_dir = $HOME/input
+# Base directory for input files
+input_dir = $HOME/output
+
+[lisa-host]
+# where the run script is located
+path = sim-city-client/scripts
+script = lisaRun.sh
+host = torque://lisa
+method = xenon
+```
 
 See `sim-city-client/config.ini.dist` for additional configuration examples.
 
