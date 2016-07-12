@@ -13,14 +13,18 @@ Install it with
 and add proxies to `/etc/nginx/sites-enabled/0-default`, e.g.
 
 ```nginx
-      location /couchdb {
-          proxy_pass http://127.0.0.1:5984;
-      }
-
-      location ~ /\.ht {
-          deny all;
-      }
+location /couchdb {
+    rewrite /couchdb/(.*) /$1 break;
+    proxy_pass http://localhost:5984;
+    proxy_redirect off;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+}
+location ~ /\.ht {
+    deny all;
+}
 ```
+After every change to the configuration, reload the nginx service.
 
 ## CouchDB service
 
