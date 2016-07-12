@@ -1,6 +1,9 @@
 # Installing the SIM-CITY framework
 
-The command-line tools to the SIM-CITY framework consists of SIM-CITY client. The JSON-REST interface is called SIM-CITY webservice. If you have any questions, please submit an issue.
+
+The SIM-CITY infrastructure is structured as follows. Geographic data is served by a Geoserver, which gets its data from a PostGIS database. The user interface, [sim-city-cs](https://github.com/indodutch/sim-city-cs.git), talks to a [web service](https://github.com/indodutch/sim-city-webservice.git) that runs new simulations, using [sim-city-client](https://github.com/indodutch/sim-city-client.git). It uses a CouchDB database to keep track of the simulations and an existing WebDAV storage to store the files.
+
+Below, find the instructions to install all these components.
 
 ## HTTP server
 
@@ -173,6 +176,10 @@ And then serve the service with
      make serve
 
 To start the web service automatically, create a new daemon that does these steps using your local daemon provider (e.g., upstart or systemd).
+
+## SIM-CITY CS
+
+Install the website according to the instructions in [sim-city-cs](https://github.com/indodutch/sim-city-cs.git).
 
 ## SIM-CITY explore
 
