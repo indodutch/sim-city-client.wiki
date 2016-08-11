@@ -37,9 +37,7 @@ Unless you already have access to a CouchDB installation, install CouchDB, eithe
 
     sudo apt-get install couchdb
 
-or with docker:
-
-    docker install klaemo/couchdb    
+or with a [dedicated docker image](https://hub.docker.com/r/klaemo/couchdb/).
 
 It can be administered at <http://localhost:5984/_utils/index.html>. Set up an admin user here. Once it is configured, add a proxy to it with nginx. The database will be initialised with the SIM-CITY client.
 
@@ -94,6 +92,7 @@ path = sim-city-client/scripts
 script = lisaRun.sh
 host = torque://lisa
 method = xenon
+max_time = 1440
 ```
 
 See `sim-city-client/config.ini.dist` for additional configuration examples.
@@ -121,37 +120,28 @@ On your own machine, run the same commands except `module load python/2.7`.
 
 Initialise the CouchDB database for the SIM-CITY client by running:
 
-    python sim-city-client/scripts/createDatabase.py myadmin
+    simcity init -u myadmin
 
 Now you can install any command or model that you want on lisa, and run it with
 
-    sim-city-client/scripts/submitJob.py ~/command.sh lisa
+    simcity create ~/command.sh
+    simcity submit lisa
 
 To run it locally as well, install exactly the same command `~/command.sh` on your own machine. You can then process jobs locally with
 
-    sim-city-client/scripts/run.py -eP `hostname`-`date +%F%T`
+    simcity run --local -eP
 
 If a command had an error and you have fixed the reason for the error, you can run
 
-    sim-city-client/scripts/scrub.py error
+    simcity scrub error
 
 If you don't want to process the commands with errors anymore, run
 
-    sim-city-client/scripts/deleteFromView.py error
+    simcity delete error
 
-If jobs were deleted before they started, or ended before they could register this to the database, run
+To check if all jobs are still running or pending, and restart jobs on lisa run
 
-    sim-city-client/scripts/deleteFromView.py pending_jobs
-
-and
-
-    sim-city-client/scripts/scrub.py active_jobs
-
-Then running
-
-    sim-city-client/scripts/startJob.py lisa
-
-will succeed for sure.
+    simcity check lisa
 
 ## SIM-CITY web service
 
@@ -225,8 +215,8 @@ for i in range(max_jobs):
 
 If some jobs have gotten an error, evaluate why, and scrub them with
 
-    python sim-city-client/scripts/scrub.py error
-    python sim-city-client/scripts/submitJob.py lisa
+    simcity scrub error
+    simcity check lisa
 
 After the simulations have finished, analyse the output in python:
 
