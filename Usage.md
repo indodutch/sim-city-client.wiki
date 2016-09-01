@@ -31,6 +31,8 @@ The command shell script gets a number of environment variables, based on the se
 | `SIMCITY_PARAMS`     | Path to the JSON file containing all settings from the task `input` property. |
 | `SIMCITY_JOB_ID`     | Internal SIM-CITY job ID. |
 
+The command will get any arguments given with the `simcity create` command or in a SIM-CITY webservice `parameters` property in a simulation configuration.
+
 ## Parameter exploration
 
 SIM-CITY client can also be used to make a scenario exploration. For example, in a fire response simulation, a fire is started in every ward, and for each the fire response time is measured. First the job is submitted in python:
