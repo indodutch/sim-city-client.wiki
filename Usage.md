@@ -21,17 +21,17 @@ To check if all jobs are still running or pending, and restart jobs on lisa run
 
     simcity check lisa
 
-The command shell script gets a number of environment variables:
+The command shell script gets a number of environment variables, based on the settings of the `Execution` section in the SIM-CITY configuration.
 
 | Variable             | Usage |
 | -------------------- | ----- |
-| `SIMCITY_IN`         | Input directory, contains any files uploaded with the task and set in the `files` property of the task `input` property. |
-|  `SIMCITY_TMP`       | Working directory. On clusters with a networked file system, it may be efficient to copy any input files to a local file system, and then do the task. |
-| `SIMCITY_OUT`        | Output directory, all files put here will be uploaded back to SIM-CITY. Directories are not supported here. |
+| `SIMCITY_IN`         | Input directory, contains any files uploaded with the task and set in the `files` property of the task `input` property. Is a subdirectory of the `input_dir` setting in the configuration file. |
+|  `SIMCITY_TMP`       | Working directory. On clusters with a networked file system, it may be efficient to copy any input files to a local file system, and then do the task. Is a subdirectory of the `tmp_dir` setting in the configuration file. |
+| `SIMCITY_OUT`        | Output directory, all files put here will be uploaded back to SIM-CITY. Directories are not supported. Is a subdirectory of the `output_dir` setting in the configuration file. |
 | `SIMCITY_PARAMS`     | Path to the JSON file containing all settings from the task `input` property. |
 | `SIMCITY_JOB_ID`     | Internal SIM-CITY job ID. |
 
-## SIM-CITY explore
+## Parameter exploration
 
 SIM-CITY client can also be used to make a scenario exploration. For example, in a fire response simulation, a fire is started in every ward, and for each the fire response time is measured. First the job is submitted in python:
 
